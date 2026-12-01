@@ -1,0 +1,6 @@
+*.db
+.env
+__pycache__/
+.venv/
+scan.log
+campaigns/local/

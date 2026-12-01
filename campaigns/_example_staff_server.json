@@ -1,0 +1,84 @@
+{
+  "_comment": "Layout with a staff server: per-coach channels with management, call recaps in an automations category, team roles '<brand>-<slug>', a trial role and a weekly group call. Copy to campaigns/<campaign>.json and fill in.",
+  "name": "Example Brand",
+  "timezone": "America/New_York",
+  "creator_server": {
+    "name": "Example Brand x Launchpoint"
+  },
+  "staff_server": {
+    "name": "Launchpoint Staff",
+    "coach_category": "Example Brand Coaches",
+    "automations_category_id": "",
+    "automations_channel": "{bts}-automations",
+    "announcement_channels": [
+      "🗣️-announcements"
+    ]
+  },
+  "launchpoint_program_id": "",
+  "team_categories": [
+    "Example Brand ({first}'s Team)",
+    "Example Brand ({first}'s Team - Trial)"
+  ],
+  "team_role": "brand-{slug}",
+  "new_creator_channel": "new-creators",
+  "trial_role": "brand-trial-creators",
+  "shared_creator_role": "brand",
+  "admin_roles": [
+    "admin",
+    "brand-admin"
+  ],
+  "staff_roles": [
+    "admin",
+    "brand-admin",
+    "content strategist",
+    "coach",
+    "quality control lead"
+  ],
+  "update_channels": [
+    "🆕-new-formats",
+    "🧠-content-strategy-updates"
+  ],
+  "community_channels": [
+    "👥-general",
+    "🏆-wins",
+    "💡-suggestions",
+    "🎉-new-creators",
+    "👥-general-trial",
+    "🏆-wins-trial",
+    "👥-general-post-trial"
+  ],
+  "wins_channels": [
+    "🏆-wins",
+    "🏆-wins-trial"
+  ],
+  "campaign_announcement_channels": [
+    "📢-daily-announcements",
+    "📜-rule-changes",
+    "📢-daily-announcements-trial",
+    "📜-rule-changes-trial"
+  ],
+  "sop_checkins": [
+    "12:00",
+    "17:00",
+    "21:00"
+  ],
+  "group_call": {
+    "days": [
+      0,
+      3
+    ],
+    "start": "21:00",
+    "end": "21:30"
+  },
+  "call_hosts": [],
+  "coaches": [
+    {
+      "slug": "sam",
+      "first": "Sam",
+      "name": "Sam Example",
+      "staff_channel": "sam-example",
+      "emoji": "🦉"
+    }
+  ],
+  "welcome_message": ""
+}

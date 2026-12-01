@@ -1,0 +1,56 @@
+{
+  "_comment": "Copy to campaigns/<campaign>.json and fill in. Files starting with _ are ignored. Layout shown: one '<First>'s Creators' category + group role per coach, no staff server.",
+  "name": "Example Campaign",
+  "timezone": "America/New_York",
+  "creator_server": {
+    "name": "Launchpoint x Example",
+    "id": ""
+  },
+  "staff_server": null,
+  "launchpoint_program_id": "",
+  "team_categories": [
+    "{first}'s Creators",
+    "{first}'s Trial"
+  ],
+  "team_role": "{first}'s Creators",
+  "new_creator_channel": "new-creators",
+  "admin_roles": [
+    "admin"
+  ],
+  "staff_roles": [
+    "admin",
+    "coach",
+    "campaign manager",
+    "content strategist"
+  ],
+  "update_channels": [],
+  "community_channels": [
+    "💬-general",
+    "🏆-wins"
+  ],
+  "wins_channels": [
+    "🏆-wins"
+  ],
+  "campaign_announcement_channels": [
+    "🚨-announcements"
+  ],
+  "sop_checkins": [
+    "12:00",
+    "17:00",
+    "21:00"
+  ],
+  "group_call": null,
+  "call_hosts": [],
+  "thresholds": {
+    "reply_hours": 15
+  },
+  "coaches": [
+    {
+      "slug": "alex",
+      "first": "Alex",
+      "name": "Alex Example",
+      "emoji": "🦊"
+    }
+  ],
+  "welcome_message": "Hey {first}, welcome! I'm your coach. Start with #start-here and tell me when your accounts are warmed up."
+}

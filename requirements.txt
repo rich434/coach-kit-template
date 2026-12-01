@@ -1,0 +1,8 @@
+anthropic>=2.7,<3
+pydantic>=2
+streamlit>=1.40
+altair>=5
+pandas>=2
+sqlalchemy>=2
+psycopg[binary]>=3
+discord.py>=2.6,<3
