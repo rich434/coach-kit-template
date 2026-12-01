@@ -211,7 +211,7 @@ st.markdown("""<style>
 .sc-hero > * {position: relative; z-index: 1;}
 .sc-hero .badge {width: 56px; height: 56px; border-radius: 16px; background: #C8FB32; display: grid; place-items: center;
   font-size: 1.9rem; box-shadow: 0 0 24px rgba(200,251,50,.3); flex: none;}
-.sc-hero .txt {flex: 1; min-width: 0; line-height: 1.05;}
+.sc-hero .txt {flex: 1 1 180px; min-width: 0; line-height: 1.05;}   /* basis lets the chip wrap below on phones */
 .sc-hero .kicker {font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #C8FB32;}
 .sc-hero .brand {font-size: 2rem; font-weight: 900; letter-spacing: -0.025em; margin-top: 5px; color: #F5F5F5;}
 .upd {display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.05); color: rgba(237,237,237,.75);
