@@ -1,5 +1,6 @@
 """Storage: SQLite locally, Postgres on Railway (DATABASE_URL). One row per (date, coach, metric)."""
 import json
+import re
 from datetime import datetime, timezone
 
 from sqlalchemy import (Column, Float, Integer, LargeBinary, MetaData, String, Table, Text, create_engine, select)
@@ -272,15 +273,35 @@ def cache_put(key, result):
     _upsert(ai_cache, {"key": key, "result": json.dumps(result, ensure_ascii=False), "created_at": now_iso()}, ["key"])
 
 
+_HHMM = re.compile(r"^\s*\d{1,2}:\d{2}")
+
+
+def clean_schedule(data):
+    """A schedule read from an image with every time that isn't a clock time ("TBD", "flexible", "") left out, so one
+    unclear cell can't crash the scan."""
+    if not isinstance(data, dict):
+        return data
+    ok = lambda t: isinstance(t, str) and bool(_HHMM.match(t))
+    days = []
+    for day in data.get("days") or []:
+        day = dict(day)
+        day["checkins"] = [t for t in day.get("checkins") or [] if ok(t)]
+        for k in ("office_hours", "one_on_ones"):
+            day[k] = [dict(s, end=s.get("end") if ok(s.get("end")) else None)
+                      for s in day.get(k) or [] if isinstance(s, dict) and ok(s.get("start"))]
+        days.append(day)
+    return dict(data, days=days)
+
+
 def save_schedule(message_id, coach, posted_at, data):
     _upsert(schedules, {"message_id": message_id, "coach": coach, "posted_at": posted_at,
-                        "data": json.dumps(data)}, ["message_id"])
+                        "data": json.dumps(clean_schedule(data))}, ["message_id"])
 
 
 def get_schedule(message_id):
     with engine().connect() as c:
         r = c.execute(select(schedules.c.data).where(schedules.c.message_id == message_id)).first()
-    return json.loads(r[0]) if r else None
+    return clean_schedule(json.loads(r[0])) if r else None
 
 
 def log_run(dates, status, notes):

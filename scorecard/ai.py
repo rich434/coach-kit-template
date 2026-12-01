@@ -144,7 +144,7 @@ SCHEDULE_PROMPT = """This image should be a UGC coach's weekly schedule (a grid 
 Read it exactly. Return every check-in time per day (morning, midday, night or however they are labelled), every office-hours
 slot and every 1-on-1 slot, as 24-hour HH:MM. Use the timezone printed on the schedule as an IANA name (e.g. "Eastern Time"
 -> America/New_York, "Pacific Time" -> America/Los_Angeles); if none is printed, use America/New_York.
-Leave a day's lists empty when the cell is blank. If the image is not a weekly schedule, set is_schedule to false."""
+Leave a day's lists empty when the cell is blank. Leave out any slot whose time isn't written as a clock time (e.g. "TBD"). If the image is not a weekly schedule, set is_schedule to false."""
 
 
 def read_schedule(image_url, cache_id):

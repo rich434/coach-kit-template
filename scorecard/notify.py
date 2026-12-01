@@ -135,7 +135,7 @@ def schedule_day(slug, d):
     with db.engine().connect() as c:
         rows = c.execute(select(db.schedules.c.data, db.schedules.c.posted_at)
                          .where(db.schedules.c.coach == slug)).all()
-    rows = [(json.loads(data or "{}"), posted) for data, posted in rows]
+    rows = [(db.clean_schedule(json.loads(data or "{}")), posted) for data, posted in rows]
     rows += [(x["data"], x["posted_at"]) for x in config.MANUAL_SCHEDULES if x["coach"] == slug]
     rows.sort(key=lambda r: datetime.fromisoformat(r[1]) if r[1] else datetime.min.replace(tzinfo=config.ET),
               reverse=True)
